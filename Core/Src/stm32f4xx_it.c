@@ -181,6 +181,7 @@ void EXTI2_IRQHandler(void)
   // BaseType_t xHighPrioTask = pdFALSE;
   // xSemaphoreGiveFromISR(xSemFtp, &xHighPrioTask);
   // portYIELD_FROM_ISR(xSemFtp);
+  xSemFtp_Callback();
   /* USER CODE END EXTI2_IRQn 1 */
 }
 
