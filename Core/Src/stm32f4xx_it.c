@@ -26,7 +26,9 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
-
+// #include "ftp.h"
+// #include "semphr.h"
+// #include "FreeRTOS.h"
 /* USER CODE END TD */
 
 /* Private define ------------------------------------------------------------*/
@@ -172,8 +174,11 @@ void EXTI2_IRQHandler(void)
 
   /* USER CODE END EXTI2_IRQn 0 */
   HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_2);
+  xSemFtp_Callback();
   /* USER CODE BEGIN EXTI2_IRQn 1 */
-
+  // BaseType_t xHighPrioTask = pdFALSE;
+  // xSemaphoreGiveFromISR(xSemFtp, &xHighPrioTask);
+  // portYIELD_FROM_ISR(xSemFtp);
   /* USER CODE END EXTI2_IRQn 1 */
 }
 

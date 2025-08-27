@@ -32,6 +32,6 @@
 #ifndef LWIP_SHELL_H
 #define LWIP_SHELL_H
 
-void shell_init(void);
+void shell_thread(void *arg);
 
 #endif /* LWIP_SHELL_H */

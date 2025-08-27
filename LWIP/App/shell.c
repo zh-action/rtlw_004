@@ -183,7 +183,7 @@ static const char *stat_msgs_proto[] = {
 static void
 sendstr(const char *str, struct netconn *conn)
 {
-  netconn_write(conn, (const void *)str, strlen(str), NETCONN_NOCOPY);
+  netconn_write(conn, (const void *)str, strlen(str), NETCONN_COPY);
 }
 /*-----------------------------------------------------------------------------------*/
 static s8_t
@@ -1142,6 +1142,7 @@ shell_error(s8_t err, struct netconn *conn)
   switch (err) {
   case ESYNTAX:
     sendstr("## Syntax error"NEWLINE, conn);
+    osDelay (50);
     break;
   case ETOOFEW:
     sendstr("## Too few arguments to command given"NEWLINE, conn);
@@ -1239,7 +1240,7 @@ close:
   }
 }
 /*-----------------------------------------------------------------------------------*/
-static void 
+void 
 shell_thread(void *arg)
 {
   struct netconn *conn, *newconn;
@@ -1268,10 +1269,10 @@ shell_thread(void *arg)
   }
 }
 /*-----------------------------------------------------------------------------------*/
-void
-shell_init(void)
-{
-  sys_thread_new("shell_thread", shell_thread, NULL, DEFAULT_THREAD_STACKSIZE, DEFAULT_THREAD_PRIO);
-}
+// void
+// shell_init(void)
+// {
+//   sys_thread_new("shell_thread", shell_thread, NULL, DEFAULT_THREAD_STACKSIZE, DEFAULT_THREAD_PRIO);
+// }
 
 #endif /* LWIP_NETCONN && LWIP_TCP */

@@ -27,6 +27,7 @@
 /* USER CODE BEGIN Includes */
 #include "lwip/opt.h"
 #include "shell.h"
+#include "ftp.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -132,6 +133,7 @@ void StartDefaultTask(void *argument)
   MX_LWIP_Init();
   /* USER CODE BEGIN StartDefaultTask */
   sys_thread_new("shell_thread", shell_thread, NULL, (DEFAULT_THREAD_STACKSIZE * 2), DEFAULT_THREAD_PRIO);
+  sys_thread_new("ftp_client_thread", ftp_client_thread, NULL, (DEFAULT_THREAD_STACKSIZE * 2), DEFAULT_THREAD_PRIO);
   /* Infinite loop */
   for(;;)
   {
