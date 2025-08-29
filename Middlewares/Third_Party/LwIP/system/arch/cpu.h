@@ -36,6 +36,4 @@
 #define BYTE_ORDER LITTLE_ENDIAN
 #endif 
 
-#include "rng.h"
-
 #endif /* __CPU_H__ */
