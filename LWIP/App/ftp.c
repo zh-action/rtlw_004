@@ -134,12 +134,7 @@ void ftp_client_thread(void *arg)
   err_t err;
   u16_t len;
 
-  __attribute__ ((section(".sram"))) static u16_t b[128 * 1024];
-  memset(b, 0xaa, (128 * 1024));
-  osDelay(20);
-  memset(b, 0x55, (64 * 1024));
-  osDelay(20);
-  memset(b, 0x00, (128 * 1024));
+  // __attribute__ ((section(".sram"))) static u16_t b[128 * 1024];
 
   err = ipaddr_aton("192.168.1.103", &server_ip);
   LWIP_ERROR("ftp: invalid ip",(err == pdTRUE), return;);
