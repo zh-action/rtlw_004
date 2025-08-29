@@ -127,9 +127,13 @@ static osKernelState_t KernelState = osKernelInactive;
 
     static uint8_t ucHeap[configTOTAL_HEAP_SIZE];
 
+    #define SRAM_SIZE (512 * 1024)
+    __attribute__ ((section(".sram"))) static uint8_t extHeap[SRAM_SIZE]; 
+
     static HeapRegion_t xHeapRegions[] = {
       { ucHeap, configTOTAL_HEAP_SIZE },
-      { NULL,   0                     }
+      { extHeap, SRAM_SIZE },
+      { NULL, 0 }
     };
   #else
     /* Global definition is provided to override default heap array */

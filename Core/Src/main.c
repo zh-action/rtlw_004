@@ -30,6 +30,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "stdio.h"
+#include "string.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -114,7 +115,7 @@ int main(void)
   MX_USART3_UART_Init();
   MX_FSMC_Init();
   /* USER CODE BEGIN 2 */
-
+  memset((uint8_t *)0x68000000, 0X55, (512 *1024));
   /* USER CODE END 2 */
 
   /* Init scheduler */

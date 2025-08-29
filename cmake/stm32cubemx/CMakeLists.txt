@@ -187,6 +187,7 @@ set(LwIP_Src
     ${CMAKE_SOURCE_DIR}/Middlewares/Third_Party/LwIP/src/core/ipv6/icmp6.c
     ${CMAKE_SOURCE_DIR}/Middlewares/Third_Party/LwIP/system/OS/sys_arch.c
     ${CMAKE_SOURCE_DIR}/Middlewares/Third_Party/LwIP/src/apps/mqtt/mqtt.c
+    ${CMAKE_SOURCE_DIR}/Middlewares/Third_Party/LwIP/src/apps/sntp/sntp.c
 )
 
 # Link directories setup
