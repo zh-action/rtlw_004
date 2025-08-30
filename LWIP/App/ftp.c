@@ -6,6 +6,8 @@
 #include "stdio.h"
 #include "string.h"
 // #include "FreeRTOS.h"
+#include "sntp.h"
+#include "lwip/ip_addr.h"
 
 #define FTP_DEBUG LWIP_DBG_ON
 
@@ -34,6 +36,20 @@ void xSemFtp_Callback(void)
     portYIELD_FROM_ISR(yield);
   }
 }
+
+
+void SNTP_Init(void)
+{
+  sntp_setoperatingmode(SNTP_OPMODE_POLL);
+  // ip_addr_t ntp_server;
+  // IP4_ADDR(&ntp_server, 111, 230, 189, 174);
+  // sntp_setserver(0, &ntp_server);
+
+  sntp_init();
+}
+
+
+
 
 err_t ftp_msg(struct connnet *conn, u32_t state)
 {
@@ -145,20 +161,22 @@ void ftp_client_thread(void *arg)
 
   for(;;){
     if(xSemaphoreTake(xSemFtp, osWaitForever) == pdTRUE){
-      conn = netconn_new(NETCONN_TCP);
-      LWIP_ERROR("ftp: invalid conn", (conn != NULL),return;);
+      SNTP_Init();
 
-      err = netconn_connect(conn, &server_ip, 21);
-      LWIP_ERROR("Could not connect to remote host:",(err == ERR_OK), return;);
+      // conn = netconn_new(NETCONN_TCP);
+      // LWIP_ERROR("ftp: invalid conn", (conn != NULL),return;);
 
-      err = ftp_login(conn);
-      LWIP_ERROR("Could not login to remote host:",(err == ERR_OK), return;); 
+      // err = netconn_connect(conn, &server_ip, 21);
+      // LWIP_ERROR("Could not connect to remote host:",(err == ERR_OK), return;);
+
+      // err = ftp_login(conn);
+      // LWIP_ERROR("Could not login to remote host:",(err == ERR_OK), return;); 
       
-      err = ftp_quit(conn);
-      LWIP_ERROR("Could not quit to remote host:",(err == ERR_OK), return;); 
+      // err = ftp_quit(conn);
+      // LWIP_ERROR("Could not quit to remote host:",(err == ERR_OK), return;); 
 
-      netconn_close(conn);
-      netconn_delete(conn);
+      // netconn_close(conn);
+      // netconn_delete(conn);
     }
     osDelay(100);
       

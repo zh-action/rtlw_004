@@ -79,6 +79,7 @@ void vApplicationStackOverflowHook(xTaskHandle xTask, signed char *pcTaskName)
    called if a stack overflow is detected. */
    HAL_GPIO_WritePin(GPIOF, GPIO_PIN_8, GPIO_PIN_SET);
 }
+
 /* USER CODE END 4 */
 
 /**
@@ -135,6 +136,7 @@ void StartDefaultTask(void *argument)
   /* USER CODE BEGIN StartDefaultTask */
   sys_thread_new("shell_thread", shell_thread, NULL, (DEFAULT_THREAD_STACKSIZE * 2), DEFAULT_THREAD_PRIO);
   sys_thread_new("ftp_client_thread", ftp_client_thread, NULL, (DEFAULT_THREAD_STACKSIZE * 2), DEFAULT_THREAD_PRIO);
+
   /* Infinite loop */
   for(;;)
   {
