@@ -500,8 +500,15 @@ sntp_recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, const ip_addr_t *addr,
   pbuf_free(p);
 
   if (err == ERR_OK) {
+    time_t ntp_sec;
+    struct tm *loctime = NULL;
+    ntp_sec = lwip_htonl(timestamps.xmit.sec) + DIFF_SEC_1970_2036;
+
     /* correct packet received: process it it */
     sntp_process(&timestamps);
+
+    loctime = gmtime(&ntp_sec);
+    
 
 #if SNTP_MONITOR_SERVER_REACHABILITY
     /* indicate that server responded */

@@ -138,7 +138,7 @@
 /*----- Default Value for SYS_DEBUG: LWIP_DBG_OFF ---*/
 #define SYS_DEBUG LWIP_DBG_ON
 /*----- Default Value for TIMERS_DEBUG: LWIP_DBG_OFF ---*/
-#define TIMERS_DEBUG LWIP_DBG_ON
+#define TIMERS_DEBUG LWIP_DBG_OFF
 /*----- Default Value for TCP_DEBUG: LWIP_DBG_OFF ---*/
 #define TCP_DEBUG LWIP_DBG_ON
 /*----- Default Value for TCP_INPUT_DEBUG: LWIP_DBG_OFF ---*/

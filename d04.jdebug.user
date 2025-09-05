@@ -1,41 +1,43 @@
 
 
-Breakpoint=/opt/stm32/rtos_lwip/rtlw_004/LWIP/App/ftp.c:48, State=BP_STATE_DISABLED
-Breakpoint=/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/apps/sntp/sntp.c:615, State=BP_STATE_ON
-Breakpoint=/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/apps/sntp/sntp.c:620, State=BP_STATE_ON
-Breakpoint=/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/apps/sntp/sntp.c:622, State=BP_STATE_ON
-OpenDocument="stm32f4xx_hal_rng.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rng.c", Line=607
-OpenDocument="strlen-armv7.S", FilePath="/build/newlib-pB30de/newlib-3.3.0/newlib/libc/machine/arm/strlen-armv7.S", Line=90
-OpenDocument="dns.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/dns.c", Line=1515
-OpenDocument="sntp.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/apps/sntp/sntp.c", Line=602
-OpenDocument="startup_stm32f407xx.s", FilePath="/opt/stm32/rtos_lwip/rtlw_004/startup_stm32f407xx.s", Line=48
-OpenDocument="main.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Core/Src/main.c", Line=74
-OpenDocument="ethernetif.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/LWIP/Target/ethernetif.c", Line=821
-OpenDocument="cmsis_os2.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c", Line=1385
-OpenDocument="sys_arch.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/system/OS/sys_arch.c", Line=464
-OpenDocument="memp.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/memp.c", Line=302
-OpenDocument="udp.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/udp.c", Line=1146
-OpenDocument="timeouts.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/timeouts.c", Line=348
-OpenDocument="ftp.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/LWIP/App/ftp.c", Line=35
-OpenDocument="tasks.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/FreeRTOS/Source/tasks.c", Line=3637
+OpenDocument="printf.c", FilePath="/build/newlib-pB30de/newlib-3.3.0/newlib/libc/stdio/printf.c", Line=14
+OpenDocument="gmtime_r.c", FilePath="/build/newlib-pB30de/newlib-3.3.0/newlib/libc/time/gmtime_r.c", Line=44
+OpenDocument="gmtime.c", FilePath="/build/newlib-pB30de/newlib-3.3.0/newlib/libc/time/gmtime.c", Line=9
+OpenDocument="startup_stm32f407xx.s", FilePath="/opt/stm32/rtos_lwip/rtlw_004/startup_stm32f407xx.s", Line=47
+OpenDocument="freertos.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Core/Src/freertos.c", Line=105
+OpenDocument="main.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Core/Src/main.c", Line=73
+OpenDocument="sntp.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/apps/sntp/sntp.c", Line=258
+OpenDocument="mem.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/mem.c", Line=606
+OpenDocument="sys_arch.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/system/OS/sys_arch.c", Line=460
+OpenDocument="timeouts.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/timeouts.c", Line=160
+OpenDocument="tasks.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/FreeRTOS/Source/tasks.c", Line=3653
+OpenDocument="ethernetif.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/LWIP/Target/ethernetif.c", Line=193
+OpenDocument="dhcp.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/ipv4/dhcp.c", Line=870
+OpenDocument="ethernet.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/netif/ethernet.c", Line=226
+OpenDocument="dns.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/dns.c", Line=965
+OpenDocument="queue.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/FreeRTOS/Source/queue.c", Line=1373
+OpenDocument="def.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/Middlewares/Third_Party/LwIP/src/core/def.c", Line=79
+OpenDocument="puts.c", FilePath="/build/newlib-pB30de/newlib-3.3.0/newlib/libc/stdio/puts.c", Line=81
+OpenDocument="ftp.c", FilePath="/opt/stm32/rtos_lwip/rtlw_004/LWIP/App/ftp.c", Line=23
 OpenToolbar="Debug", Floating=0, x=0, y=0
-OpenWindow="Call Stack", DockArea=RIGHT, x=0, y=1, w=487, h=222, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
-OpenWindow="Registers 1", DockArea=RIGHT, x=0, y=0, w=487, h=355, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, FilteredItems=[], RefreshRate=1
-OpenWindow="Source Files", DockArea=LEFT, x=0, y=1, w=473, h=364, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
-OpenWindow="Break & Tracepoints", DockArea=LEFT, x=0, y=0, w=473, h=425, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VectorCatchIndexMask=254
-OpenWindow="Memory 1", DockArea=BOTTOM, x=0, y=0, w=1850, h=145, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x20004CB8
-OpenWindow="Global Data", DockArea=FLOATING, x=2084, y=524, w=473, h=513, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
-OpenWindow="Local Data", DockArea=FLOATING, x=2162, y=33, w=487, h=223, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
-OpenWindow="FreeRTOS", DockArea=RIGHT, x=0, y=2, w=487, h=206, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, Showing="Task List"
+OpenWindow="Call Stack", DockArea=RIGHT, x=0, y=1, w=408, h=240, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Registers 1", DockArea=RIGHT, x=0, y=0, w=408, h=407, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, FilteredItems=[], RefreshRate=1
+OpenWindow="Source Files", DockArea=LEFT, x=0, y=1, w=378, h=318, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Break & Tracepoints", DockArea=LEFT, x=0, y=0, w=378, h=525, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VectorCatchIndexMask=254
+OpenWindow="Memory 1", DockArea=BOTTOM, x=0, y=0, w=1271, h=91, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x20007362
+OpenWindow="Global Data", DockArea=FLOATING, x=2143, y=0, w=1136, h=1080, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Local Data", DockArea=FLOATING, x=2030, y=340, w=944, h=681, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="FreeRTOS", DockArea=RIGHT, x=0, y=2, w=408, h=190, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, Showing="Task List"
+OpenWindow="Memory 2", DockArea=BOTTOM, x=1, y=0, w=573, h=91, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x2001014C
+OpenWindow="Memory 3", DockArea=FLOATING, x=1891, y=68, w=1949, h=1012, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x20008324
 SmartViewPlugin="", Page="", Toolbar="Hidden", Window="SmartView 1"
+TableHeader="Global Data", SortCol="Value", SortOrder="DESCENDING", VisibleCols=["Name";"Value";"Location";"Size";"Type";"Scope"], ColWidths=[283;331;109;124;315;100]
 TableHeader="Vector Catches", SortCol="", SortOrder="ASCENDING", VisibleCols=["";"Vector Catch";"Description"], ColWidths=[50;300;500]
 TableHeader="Break & Tracepoints", SortCol="Type", SortOrder="ASCENDING", VisibleCols=["";"Type";"Location";"Extras"], ColWidths=[100;100;214;100]
+TableHeader="Local Data", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Location";"Size";"Type";"Scope"], ColWidths=[198;312;103;35;217;100]
 TableHeader="Call Stack", SortCol="Function", SortOrder="ASCENDING", VisibleCols=["Function";"Stack Frame";"Source";"PC";"Return Address";"Stack Used"], ColWidths=[241;147;126;100;236;100]
-TableHeader="Source Files", SortCol="File", SortOrder="ASCENDING", VisibleCols=["File";"Status";"Size";"#Insts";"Path"], ColWidths=[239;100;100;100;735]
+TableHeader="Source Files", SortCol="File", SortOrder="ASCENDING", VisibleCols=["File";"Status";"Size";"#Insts";"Path"], ColWidths=[239;100;100;100;100]
 TableHeader="Power Sampling", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
-TableHeader="Task List", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Name";"Run Count";"Priority";"Status";"Timeout";"Stack Info";"ID";"Mutex Count";"Notified Value";"Notify State"], ColWidths=[110;110;110;110;110;110;110;110;110;110]
+TableHeader="Task List", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Name";"Run Count";"Priority";"Status";"Timeout";"Stack Info";"ID";"Mutex Count";"Notified Value";"Notify State"], ColWidths=[152;110;110;110;110;110;110;110;110;110]
 TableHeader="Registers 1", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Description"], ColWidths=[198;155;259]
 TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
-TableHeader="TargetExceptionDialog", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Address";"Description"], ColWidths=[200;100;100;374]
-TableHeader="Local Data", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Location";"Size";"Type";"Scope"], ColWidths=[198;170;103;35;217;140]
-TableHeader="Global Data", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Location";"Size";"Type";"Scope"], ColWidths=[209;176;109;124;315;322]
