@@ -59,6 +59,9 @@
 #include "lwip/altcp_tls.h"
 #include <string.h>
 
+#include "dns.h"
+#include "lwip/timeouts.h"
+
 #if LWIP_TCP && LWIP_CALLBACK_API
 
 /**
@@ -1427,7 +1430,6 @@ tcp_fail:
   return err;
 }
 
-
 /**
  * @ingroup mqtt
  * Disconnect from MQTT server
@@ -1461,3 +1463,139 @@ mqtt_client_is_connected(mqtt_client_t *client)
 }
 
 #endif /* LWIP_TCP && LWIP_CALLBACK_API */
+
+
+
+struct mqtt_connect_client_info_t ci = {
+  .client_id ="lwip_test_client",
+  .client_user = NULL,
+  .client_pass = NULL,
+  .keep_alive = 60,
+
+};
+
+void mqtt_connection_cb(mqtt_client_t *client, void *arg, mqtt_connection_status_t status)
+{
+  osDelay(100);
+
+}
+
+/**
+ * DNS found callback when using DNS names as server address.
+ */
+static void
+mqtt_dns_found(const char *hostname, const ip_addr_t *ipaddr, void *arg)
+{
+  LWIP_UNUSED_ARG(hostname);
+  LWIP_UNUSED_ARG(arg);
+
+  mqtt_client_t *client = (mqtt_client_t *)arg;
+
+  if (ipaddr != NULL) {
+    /* Address resolved, send request */
+    LWIP_DEBUGF(MQTT_DEBUG, ("mqtt_dns_found: Server address resolved, sending request\n"));
+    mqtt_servers[mqtt_current_server].addr = *ipaddr;
+    mqtt_client_connect(client, ipaddr, TCP_PORT, mqtt_connection_cb, NULL, &ci);
+  } else {
+    /* DNS resolving failed -> try another server */
+    LWIP_DEBUGF(MQTT_DEBUG, ("mqtt_dns_found: Failed to resolve server address resolved, trying next server\n"));
+    mqtt_retry(NULL);
+  }
+}
+
+/**
+ * Initialize one of the NTP servers by name
+ *
+ * @param idx the index of the NTP server to set must be < SNTP_MAX_SERVERS
+ * @param server DNS name of the NTP server to set, to be resolved at contact time
+ */
+void
+mqtt_setservername(u8_t idx, const char *server)
+{
+  if (idx < MQTT_MAX_SERVERS) {
+    mqtt_servers[idx].name = server;
+  }
+}
+
+/**
+ * Retry: send a new request (and increase retry timeout).
+ *
+ * @param arg is unused (only necessary to conform to sys_timeout)
+ */
+void mqtt_retry(void *arg)
+{
+  LWIP_UNUSED_ARG(arg);
+
+  LWIP_DEBUGF(MQTT_DEBUG, ("mqtt_retry: Next request will be sent in %"U32_F" ms\n",
+                                 mqtt_retry_timeout));
+
+  /* set up a timer to send a retry and increase the retry delay */
+  sys_timeout(mqtt_retry_timeout, mqtt_request, arg);
+
+
+  {
+    u32_t new_retry_timeout;
+    /* increase the timeout for next retry */
+    new_retry_timeout = mqtt_retry_timeout << 1;
+    /* limit to maximum timeout and prevent overflow */
+    if ((new_retry_timeout <= MQTT_RETRY_TIMEOUT_MAX) &&
+        (new_retry_timeout > mqtt_retry_timeout)) {
+      mqtt_retry_timeout = new_retry_timeout;
+    }
+  }
+}
+
+/**
+ * Send out an mqtt request.
+ *
+ * @param arg is unused (only necessary to conform to sys_timeout)
+ */
+void mqtt_request(void *arg)
+{
+  ip_addr_t mqtt_server_address;
+  err_t err;
+
+  mqtt_client_t *mqtt_client =(mqtt_client_t *)arg;
+
+  /* initialize MQTT server address */
+
+  if (mqtt_servers[mqtt_current_server].name) {
+    /* always resolve the name and rely on dns-internal caching & timeout */
+    ip_addr_set_zero(&mqtt_servers[mqtt_current_server].addr);
+    err = dns_gethostbyname(mqtt_servers[mqtt_current_server].name, &mqtt_server_address,
+                            mqtt_dns_found, arg);
+    if (err == ERR_INPROGRESS) {
+      /* DNS request sent, wait for sntp_dns_found being called */
+      LWIP_DEBUGF(MQTT_DEBUG, ("mqtt_request: Waiting for server address to be resolved.\n"));
+      return;
+    } else if (err == ERR_OK) {
+      mqtt_servers[mqtt_current_server].addr = mqtt_server_address;
+    }
+  } else {
+    mqtt_server_address = mqtt_servers[mqtt_current_server].addr;
+    err = (ip_addr_isany_val(mqtt_server_address)) ? ERR_ARG : ERR_OK;
+  }
+
+  if (err == ERR_OK) {
+    LWIP_DEBUGF(MQTT_DEBUG, ("mqtt_request: current server address is %s\n",
+                                   ipaddr_ntoa(&mqtt_server_address)));
+
+    mqtt_client_connect(mqtt_client, &mqtt_server_address, TCP_PORT, mqtt_connection_cb, NULL, &ci);
+  } else {
+    /* address conversion failed, try another server */
+    LWIP_DEBUGF(MQTT_DEBUG, ("mqtt_request: Invalid server address, trying next server.\n"));
+    sys_timeout((u32_t)MQTT_RETRY_TIMEOUT, mqtt_retry, arg);
+  }
+}
+
+err_t mqtt_init(void)
+{
+  mqtt_client_t *mqtt_client;
+
+  mqtt_client = mqtt_client_new();
+  if(mqtt_client != NULL){
+    mqtt_setservername(0, MQTT_SERVER_ADDRESS);
+    sys_timeout((u32_t)MQTT_STARTUP_DELAY_FUNC, mqtt_request, (void *)mqtt_client);
+  }
+  return ERR_MEM;
+}

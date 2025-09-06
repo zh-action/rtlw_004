@@ -94,6 +94,7 @@ void MX_LWIP_Init(void)
 /* USER CODE BEGIN 3 */
   sntp_setoperatingmode(SNTP_OPMODE_POLL);
   sntp_init();
+  mqtt_init();
 /* USER CODE END 3 */
 }
 

@@ -59,6 +59,28 @@ struct altcp_tls_config;
  * Default MQTT TLS port */
 #define MQTT_TLS_PORT LWIP_IANA_PORT_SECURE_MQTT
 
+#define MQTT_MAX_SERVERS           LWIP_DHCP_MAX_NTP_SERVERS
+#define mqtt_current_server 0
+#define MQTT_STARTUP_DELAY_FUNC     (LWIP_RAND() % 5000)
+#define MQTT_RETRY_TIMEOUT 3000
+#define MQTT_RETRY_TIMEOUT_MAX      (MQTT_RETRY_TIMEOUT * 10)
+#define MQTT_SERVER_ADDRESS "broker.emqx.io"
+#define TCP_PORT 1883
+#define SLL_PORT 8883
+
+/** Names/Addresses of servers */
+struct mqtt_server {
+  const char *name;
+  ip_addr_t addr;
+  /** Reachability shift register as described in RFC 5905 */
+  u8_t reachability;
+};
+
+static struct mqtt_server mqtt_servers[MQTT_MAX_SERVERS];
+
+/** Retry time, initialized with SNTP_RETRY_TIMEOUT and doubled with each retry. */
+static u32_t mqtt_retry_timeout = 3000;
+
 /*---------------------------------------------------------------------------------------------- */
 /* Connection with server */
 
@@ -197,6 +219,10 @@ err_t mqtt_sub_unsub(mqtt_client_t *client, const char *topic, u8_t qos, mqtt_re
 
 err_t mqtt_publish(mqtt_client_t *client, const char *topic, const void *payload, u16_t payload_length, u8_t qos, u8_t retain,
                                     mqtt_request_cb_t cb, void *arg);
+
+
+err_t mqtt_init(void);
+void mqtt_request(void *arg);
 
 #ifdef __cplusplus
 }
